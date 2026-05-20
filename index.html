@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perangkat Ajar - Hj. Cahaya Daeng Bulan, S.Pd., M.Si</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .header .school {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: #0f3460;
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            background: #e94560;
+            color: white;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: #ff6b6b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        .section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            color: #0f3460;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #e94560;
+        }
+
+        /* Class Tabs */
+        .class-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .class-tab {
+            padding: 8px 16px;
+            border: 2px solid #0f3460;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            color: #0f3460;
+        }
+
+        .class-tab:hover, .class-tab.active {
+            background: #0f3460;
+            color: white;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #0f3460;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        tr:hover {
+            background: #e3f2fd;
+        }
+
+        /* Input Styles */
+        input[type="text"], input[type="number"], input[type="date"], select, textarea {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #e94560;
+            outline: none;
+        }
+
+        .attendance-select {
+            width: 60px;
+            padding: 5px;
+        }
+
+        .grade-input {
+            width: 60px;
+            text-align: center;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: #0f3460;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1a4a7a;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: #0f3460;
+        }
+
+        /* File Upload */
+        .upload-area {
+            border: 3px dashed #0f3460;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 15px 0;
+        }
+
+        .upload-area:hover {
+            background: #f0f4f8;
+            border-color: #e94560;
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: #0f3460;
+            margin-bottom: 10px;
+        }
+
+        /* File List */
+        .file-list {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .file-item:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-icon {
+            width: 50px;
+            height: 50px;
+            background: #0f3460;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Agenda Table */
+        .agenda-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #0f3460;
+        }
+
+        /* Summary Cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .summary-card .number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .summary-card .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Rekap Nilai */
+        .rekap-cell {
+            font-weight: bold;
+            background: #e8f5e9 !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+
+            .nav-btn {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            th, td {
+                padding: 8px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .nav-container, .control-panel, .btn {
+                display: none !important;
+            }
+
+            .section {
+                display: block !important;
+                box-shadow: none;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Status Badge */
+        .badge {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .badge-info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>📚 PERANGKAT AJAR DIGITAL</h1>
+        <p class="subtitle">Hj. Cahaya Daeng Bulan, S.Pd., M.Si</p>
+        <p class="school">Guru Sejarah - SMKN 4 Enrekang</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection('dashboard')">🏠 Dashboard</button>
+            <button class="nav-btn" onclick="showSection('attendance')">📋 Daftar Hadir</button>
+            <button class="nav-btn" onclick="showSection('grades')">📊 Daftar Nilai</button>
+            <button class="nav-btn" onclick="showSection('modules')">📖 Modul Ajar</button>
+            <button class="nav-btn" onclick="showSection('presentations')">📽️ Power Point</button>
+            <button class="nav-btn" onclick="showSection('agenda')">📅 Agenda Harian</button>
+            <button class="nav-btn" onclick="showSection('assessment')">📝 Asesmen</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <h2 class="section-title">🏠 Dashboard</h2>
+            
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="number">6</div>
+                    <div class="label">Total Kelas</div>
+                </div>
+                <div class="summary-card">
+                    <div class="number" id="totalStudents">0</div>
+                    <div class="label">Total Siswa</div>
+                </div>
+                <div class="summary-card">
+                    <div class="number" id="totalModules">0</div>
+                    <div class="label">Modul Ajar</div>
+                </div>
+                <div class="summary-card">
+                    <div class="number" id="totalPPT">0</div>
+                    <div class="label">Power Point</div>
+                </div>
+                <div class="summary-card">
+                    <div class="number" id="totalAssessment">0</div>
+                    <div class="label">Soal Ujian</div>
+                </div>
+            </div>
+
+            <h3 style="margin: 20px 0 15px; color: #0f3460;">📌 Daftar Kelas yang Diampu</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kelas</th>
+                            <th>Jumlah Siswa</th>
+                            <th>Tingkat Kehadiran</th>
+                            <th>Rata-rata Nilai</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboardClassList">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Attendance Section -->
+        <section id="attendance" class="section">
+            <h2 class="section-title">📋 Daftar Hadir Siswa</h2>
+            
+            <div class="class-tabs" id="attendanceClassTabs"></div>
+            
+            <div class="control-panel">
+                <div class="control-group">
+                    <label>Tanggal:</label>
+                    <input type="date" id="attendanceDate" onchange="loadAttendance()">
+                </div>
+                <div class="control-group">
+                    <button class="btn btn-primary" onclick="addAttendanceDate()">+ Tambah Tanggal</button>
+                    <button class="btn btn-success" onclick="saveAttendance()">💾 Simpan</button>
+                    <button class="btn btn-warning" onclick="printAttendance()">🖨️ Cetak</button>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-group">
+                    <button class="btn btn-primary" onclick="openAddStudentModal()">+ Tambah Siswa</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="attendanceTable">
+                    <thead>
+                        <tr id="attendanceHeader">
+                            <th>No</th>
+                            <th>Nama Siswa</th>
+                            <!-- Dates will be added dynamically -->
+                            <th>H</th>
+                            <th>I</th>
+                            <th>S</th>
+                            <th>A</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="summary-cards" style="margin-top: 20px;">
+                <div class="summary-card" style="background: linear-gradient(135deg, #28a745, #20c997);">
+                    <div class="number" id="totalHadir">0</div>
+                    <div class="label">Total Hadir</div>
+                </div>
+                <div class="summary-card" style="background: linear-gradient(135deg, #17a2b8, #6f42c1);">
+                    <div class="number" id="totalIzin">0</div>
+                    <div class="label">Total Izin</div>
+                </div>
+                <div class="summary-card" style="background: linear-gradient(135deg, #ffc107, #fd7e14);">
+                    <div class="number" id="totalSakit">0</div>
+                    <div class="label">Total Sakit</div>
+                </div>
+                <div class="summary-card" style="background: linear-gradient(135deg, #dc3545, #e83e8c);">
+                    <div class="number" id="totalAlpa">0</div>
+                    <div class="label">Total Alpa</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grades Section -->
+        <section id="grades" class="section">
+            <h2 class="section-title">📊 Daftar Nilai Siswa</h2>
+            
+            <div class="class-tabs" id="gradesClassTabs"></div>
+            
+            <div class="control-panel">
+                <div class="control-group">
+                    <button class="btn btn-primary" onclick="addUlanganHarian()">+ Ulangan Harian</button>
+                    <button class="btn btn-success" onclick="saveGrades()">💾 Simpan</button>
+                    <button class="btn btn-warning" onclick="printGrades()">🖨️ Cetak</button>
+                    <button class="btn btn-info" onclick="calculateAllGrades()" style="background: #17a2b8; color: white;">🔄 Hitung Rekap</button>
+                </div>
+            </div>
+
+            <p style="margin-bottom: 15px; padding: 10px; background: #e3f2fd; border-radius: 8px; color: #0f3460;">
+                <strong>Rumus Nilai Akhir:</strong> (2 × Rata-rata UH + UTS + UAS) ÷ 4
+            </p>
+
+            <div class="table-container">
+                <table id="gradesTable">
+                    <thead>
+                        <tr id="gradesHeader">
+                            <th>No</th>
+                            <th>Nama Siswa</th>
+                            <!-- UH columns will be added dynamically -->
+                            <th>Rata-rata UH</th>
+                            <th>UTS</th>
+                            <th>UAS</th>
+                            <th>Nilai Akhir</th>
+                            <th>Predikat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gradesBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Modules Section -->
+        <section id="modules" class="section">
+            <h2 class="section-title">📖 Modul Ajar</h2>
+            
+            <div class="control-panel">
+                <button class="btn btn-primary" onclick="openUploadModal('module')">+ Upload Modul Baru</button>
+            </div>
+
+            <div class="file-list" id="moduleList">
+                <!-- Modules will be listed here -->
+            </div>
+        </section>
+
+        <!-- Presentations Section -->
+        <section id="presentations" class="section">
+            <h2 class="section-title">📽️ Power Point</h2>
+            
+            <div class="control-panel">
+                <button class="btn btn-primary" onclick="openUploadModal('ppt')">+ Upload Power Point Baru</button>
+            </div>
+
+            <div class="file-list" id="pptList">
+                <!-- PPTs will be listed here -->
+            </div>
+        </section>
+
+        <!-- Agenda Section -->
+        <section id="agenda" class="section">
+            <h2 class="section-title">📅 Agenda Harian</h2>
+            
+            <div class="agenda-form">
+                <div class="form-group">
+                    <label>Hari/Tanggal</label>
+                    <input type="date" id="agendaDate">
+                </div>
+                <div class="form-group">
+                    <label>Kelas</label>
+                    <select id="agendaClass">
+                        <option value="">Pilih Kelas</option>
+                        <option value="XI Oto A">XI Oto A</option>
+                        <option value="XI Oto B">XI Oto B</option>
+                        <option value="XI DPIB">XI DPIB</option>
+                        <option value="X Oto A">X Oto A</option>
+                        <option value="X Oto B">X Oto B</option>
+                        <option value="X DPIB">X DPIB</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kegiatan</label>
+                    <input type="text" id="agendaActivity" placeholder="Contoh: Pembelajaran">
+                </div>
+                <div class="form-group">
+                    <label>Uraian Materi</label>
+                    <input type="text" id="agendaMaterial" placeholder="Contoh: Sejarah Kemerdekaan">
+                </div>
+                <div class="form-group">
+                    <label>Keterangan</label>
+                    <input type="text" id="agendaNote" placeholder="Contoh: Tuntas">
+                </div>
+                <div class="form-group" style="justify-content: flex-end;">
+                    <button class="btn btn-success" onclick="addAgenda()">+ Tambah Agenda</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Hari/Tanggal</th>
+                            <th>Kelas</th>
+                            <th>Kegiatan</th>
+                            <th>Uraian Materi</th>
+                            <th>Keterangan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="agendaBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Assessment Section -->
+        <section id="assessment" class="section">
+            <h2 class="section-title">📝 Asesmen - Bank Soal Ujian</h2>
+            
+            <div class="control-panel">
+                <button class="btn btn-primary" onclick="openUploadModal('assessment')">+ Upload Soal Ujian</button>
+            </div>
+
+            <div class="class-tabs" id="assessmentClassTabs"></div>
+
+            <div class="file-list" id="assessmentList">
+                <!-- Assessments will be listed here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal" id="addStudentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah Siswa Baru</h3>
+                <button class="modal-close" onclick="closeModal('addStudentModal')">&times;</button>
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label>Nama Siswa</label>
+                <input type="text" id="newStudentName" style="width: 100%;" placeholder="Masukkan nama siswa">
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label>Kelas</label>
+                <select id="newStudentClass" style="width: 100%;">
+                    <option value="XI Oto A">XI Oto A</option>
+                    <option value="XI Oto B">XI Oto B</option>
+                    <option value="XI DPIB">XI DPIB</option>
+                    <option value="X Oto A">X Oto A</option>
+                    <option value="X Oto B">X Oto B</option>
+                    <option value="X DPIB">X DPIB</option>
+                </select>
+            </div>
+            <button class="btn btn-success" onclick="addStudent()" style="width: 100%;">Tambah Siswa</button>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="uploadModalTitle">Upload File</h3>
+                <button class="modal-close" onclick="closeModal('uploadModal')">&times;</button>
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label>Judul/Nama File</label>
+                <input type="text" id="uploadTitle" style="width: 100%;" placeholder="Contoh: Modul Ajar 1 - Sejarah Indonesia">
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;" id="uploadClassGroup">
+                <label>Untuk Kelas</label>
+                <select id="uploadClass" style="width: 100%;">
+                    <option value="Semua Kelas">Semua Kelas</option>
+                    <option value="XI Oto A">XI Oto A</option>
+                    <option value="XI Oto B">XI Oto B</option>
+                    <option value="XI DPIB">XI DPIB</option>
+                    <option value="X Oto A">X Oto A</option>
+                    <option value="X Oto B">X Oto B</option>
+                    <option value="X DPIB">X DPIB</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label>Deskripsi (Opsional)</label>
+                <textarea id="uploadDescription" style="width: 100%; height: 80px;" placeholder="Deskripsi singkat..."></textarea>
+            </div>
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <div style="font-size: 3rem;">📁</div>
+                <p>Klik untuk memilih file atau drag & drop</p>
+                <p style="font-size: 0.8rem; color: #666;">Format: PDF, DOC, DOCX, PPT, PPTX</p>
+                <input type="file" id="fileInput" style="display: none;" accept=".pdf,.doc,.docx,.ppt,.pptx" onchange="handleFileSelect(this)">
+            </div>
+            <p id="selectedFileName" style="margin: 10px 0; color: #0f3460;"></p>
+            <button class="btn btn-success" onclick="uploadFile()" style="width: 100%;">Upload</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA STORE ====================
+        const classes = ['XI Oto A', 'XI Oto B', 'XI DPIB', 'X Oto A', 'X Oto B', 'X DPIB'];
+        
+        let appData = {
+            students: {},
+            attendance: {},
+            grades: {},
+            modules: [],
+            presentations: [],
+            assessments: [],
+            agenda: [],
+            attendanceDates: {},
+            ulanganHarianCount: {}
+        };
+
+        // Initialize data structure for each class
+        classes.forEach(cls => {
+            appData.students[cls] = [];
+            appData.attendance[cls] = {};
+            appData.grades[cls] = {};
+            appData.attendanceDates[cls] = [];
+            appData.ulanganHarianCount[cls] = 2; // Default 2 UH
+        });
+
+        // Sample students data
+        const sampleStudents = {
+            'XI Oto A': ['Ahmad Rizky', 'Budi Santoso', 'Citra Dewi', 'Dimas Pratama', 'Eka Putri'],
+            'XI Oto B': ['Faisal Rahman', 'Gita Nuraini', 'Hendra Wijaya', 'Indah Permata', 'Joko Susilo'],
+            'XI DPIB': ['Kartika Sari', 'Lukman Hakim', 'Maya Anggraeni', 'Naufal Aziz', 'Olivia Putri'],
+            'X Oto A': ['Putra Aditya', 'Qori Amalia', 'Rafi Hidayat', 'Sinta Maharani', 'Taufik Ismail'],
+            'X Oto B': ['Umar Faruq', 'Vina Octavia', 'Wahyu Nugroho', 'Xena Putri', 'Yoga Pratama'],
+            'X DPIB': ['Zahra Aulia', 'Andi Setiawan', 'Bella Safitri', 'Cahyo Wibowo', 'Dina Rahmawati']
+        };
+
+        // Initialize sample students
+        classes.forEach(cls => {
+            appData.students[cls] = sampleStudents[cls] || [];
+        });
+
+        let currentClass = classes[0];
+        let currentUploadType = '';
+        let selectedFile = null;
+
+        // ==================== INITIALIZATION ====================
+        function init() {
+            loadFromStorage();
+            renderClassTabs();
+            renderDashboard();
+            renderAttendance();
+            renderGrades();
+            renderModules();
+            renderPresentations();
+            renderAssessments();
+            renderAgenda();
+            
+            // Set default date
+            document.getElementById('attendanceDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('agendaDate').value = new Date().toISOString().split('T')[0];
+        }
+
+        function loadFromStorage() {
+            const saved = localStorage.getItem('perangkatAjarData');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                appData = { ...appData, ...parsed };
+            }
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('perangkatAjarData', JSON.stringify(appData));
+        }
+
+        // ==================== NAVIGATION ====================
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (sectionId === 'dashboard') renderDashboard();
+        }
+
+        function renderClassTabs() {
+            const containers = ['attendanceClassTabs', 'gradesClassTabs', 'assessmentClassTabs'];
+            
+            containers.forEach(containerId => {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                
+                container.innerHTML = classes.map(cls => 
+                    `<div class="class-tab ${cls === currentClass ? 'active' : ''}" 
+                          onclick="selectClass('${cls}', '${containerId}')">${cls}</div>`
+                ).join('');
+            });
+        }
+
+        function selectClass(cls, source) {
+            currentClass = cls;
+            renderClassTabs();
+            
+            if (source.includes('attendance')) {
+                renderAttendance();
+            } else if (source.includes('grades')) {
+                renderGrades();
+            } else if (source.includes('assessment')) {
+                renderAssessments();
+            }
+        }
+
+        // ==================== DASHBOARD ====================
+        function renderDashboard() {
+            let totalStudents = 0;
+            let tbody = '';
+            
+            classes.forEach((cls, idx) => {
+                const studentCount = appData.students[cls].length;
+                totalStudents += studentCount;
+                
+                const attendanceRate = calculateAttendanceRate(cls);
+                const avgGrade = calculateClassAverage(cls);
+                
+                tbody += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${cls}</td>
+                        <td>${studentCount}</td>
+                        <td><span class="badge ${attendanceRate >= 80 ? 'badge-success' : 'badge-warning'}">${attendanceRate}%</span></td>
+                        <td><span class="badge ${avgGrade >= 75 ? 'badge-success' : avgGrade >= 60 ? 'badge-warning' : 'badge-danger'}">${avgGrade}</span></td>
+                    </tr>
+                `;
+            });
+            
+            document.getElementById('dashboardClassList').innerHTML = tbody;
+            document.getElementById('totalStudents').textContent = totalStudents;
+            document.getElementById('totalModules').textContent = appData.modules.length;
+            document.getElementById('totalPPT').textContent = appData.presentations.length;
+            document.getElementById('totalAssessment').textContent = appData.assessments.length;
+        }
+
+        function calculateAttendanceRate(cls) {
+            const dates = appData.attendanceDates[cls] || [];
+            if (dates.length === 0) return 100;
+            
+            let totalHadir = 0;
+            let totalRecords = 0;
+            
+            appData.students[cls].forEach(student => {
+                dates.forEach(date => {
+                    const status = appData.attendance[cls]?.[student]?.[date] || 'H';
+                    if (status === 'H') totalHadir++;
+                    totalRecords++;
+                });
+            });
+            
+            return totalRecords > 0 ? Math.round((totalHadir / totalRecords) * 100) : 100;
+        }
+
+        function calculateClassAverage(cls) {
+            const students = appData.students[cls];
+            if (students.length === 0) return 0;
+            
+            let total = 0;
+            let count = 0;
+            
+            students.forEach(student => {
+                const grade = appData.grades[cls]?.[student]?.nilaiAkhir;
+                if (grade) {
+                    total += grade;
+                    count++;
+                }
+            });
+            
+            return count > 0 ? Math.round(total / count) : 0;
+        }
+
+        // ==================== ATTENDANCE ====================
+        function renderAttendance() {
+            const dates = appData.attendanceDates[currentClass] || [];
+            const students = appData.students[currentClass];
+            
+            // Render header
+            let headerHtml = '<th>No</th><th>Nama Siswa</th>';
+            dates.forEach(date => {
+                const formattedDate = new Date(date).toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit' });
+                headerHtml += `<th>${formattedDate}</th>`;
+            });
+            headerHtml += '<th>H</th><th>I</th><th>S</th><th>A</th><th>Aksi</th>';
+            document.getElementById('attendanceHeader').innerHTML = headerHtml;
+            
+            // Render body
+            let bodyHtml = '';
+            let totalH = 0, totalI = 0, totalS = 0, totalA = 0;
+            
+            students.forEach((student, idx) => {
+                let h = 0, i = 0, s = 0, a = 0;
+                
+                bodyHtml += `<tr><td>${idx + 1}</td><td style="text-align: left;">${student}</td>`;
+                
+                dates.forEach(date => {
+                    const status = appData.attendance[currentClass]?.[student]?.[date] || 'H';
+                    if (status === 'H') h++;
+                    else if (status === 'I') i++;
+                    else if (status === 'S') s++;
+                    else if (status === 'A') a++;
+                    
+                    bodyHtml += `
+                        <td>
+                            <select class="attendance-select" onchange="updateAttendance('${student}', '${date}', this.value)">
+                                <option value="H" ${status === 'H' ? 'selected' : ''}>H</option>
+                                <option value="I" ${status === 'I' ? 'selected' : ''}>I</option>
+                                <option value="S" ${status === 'S' ? 'selected' : ''}>S</option>
+                                <option value="A" ${status === 'A' ? 'selected' : ''}>A</option>
+                            </select>
+                        </td>
+                    `;
+                });
+                
+                totalH += h; totalI += i; totalS += s; totalA += a;
+                
+                bodyHtml += `
+                    <td>${h}</td><td>${i}</td><td>${s}</td><td>${a}</td>
+                    <td><button class="btn btn-danger btn-sm" onclick="deleteStudent('${student}')" style="padding: 5px 10px; font-size: 0.75rem;">🗑️</button></td>
+                </tr>`;
+            });
+            
+            document.getElementById('attendanceBody').innerHTML = bodyHtml;
+            document.getElementById('totalHadir').textContent = totalH;
+            document.getElementById('totalIzin').textContent = totalI;
+            document.getElementById('totalSakit').textContent = totalS;
+            document.getElementById('totalAlpa').textContent = totalA;
+        }
+
+        function addAttendanceDate() {
+            const date = document.getElementById('attendanceDate').value;
+            if (!date) {
+                alert('Pilih tanggal terlebih dahulu!');
+                return;
+            }
+            
+            if (!appData.attendanceDates[currentClass].includes(date)) {
+                appData.attendanceDates[currentClass].push(date);
+                appData.attendanceDates[currentClass].sort();
+                saveToStorage();
+                renderAttendance();
+            } else {
+                alert('Tanggal sudah ada!');
+            }
+        }
+
+        function updateAttendance(student, date, status) {
+            if (!appData.attendance[currentClass][student]) {
+                appData.attendance[currentClass][student] = {};
+            }
+            appData.attendance[currentClass][student][date] = status;
+            saveToStorage();
+            renderAttendance();
+        }
+
+        function saveAttendance() {
+            saveToStorage();
+            alert('Data kehadiran berhasil disimpan!');
+        }
+
+        function printAttendance() {
+            window.print();
+        }
+
+        // ==================== GRADES ====================
+        function renderGrades() {
+            const students = appData.students[currentClass];
+            const uhCount = appData.ulanganHarianCount[currentClass] || 2;
+            
+            // Render header
+            let headerHtml = '<th>No</th><th>Nama Siswa</th>';
+            for (let i = 1; i <= uhCount; i++) {
+                headerHtml += `<th>UH ${i}</th>`;
+            }
+            headerHtml += '<th>Rata-rata UH</th><th>UTS</th><th>UAS</th><th>Nilai Akhir</th><th>Predikat</th>';
+            document.getElementById('gradesHeader').innerHTML = headerHtml;
+            
+            // Render body
+            let bodyHtml = '';
+            
+            students.forEach((student, idx) => {
+                const gradeData = appData.grades[currentClass]?.[student] || {};
+                
+                bodyHtml += `<tr><td>${idx + 1}</td><td style="text-align: left;">${student}</td>`;
+                
+                // UH inputs
+                for (let i = 1; i <= uhCount; i++) {
+                    const uhValue = gradeData[`uh${i}`] || '';
+                    bodyHtml += `
+                        <td>
+                            <input type="number" class="grade-input" value="${uhValue}" min="0" max="100"
+                                   onchange="updateGrade('${student}', 'uh${i}', this.value)">
+                        </td>
+                    `;
+                }
+                
+                // Rata-rata UH
+                const avgUH = calculateAvgUH(student, uhCount);
+                bodyHtml += `<td class="rekap-cell">${avgUH || '-'}</td>`;
+                
+                // UTS
+                const uts = gradeData.uts || '';
+                bodyHtml += `
+                    <td>
+                        <input type="number" class="grade-input" value="${uts}" min="0" max="100"
+                               onchange="updateGrade('${student}', 'uts', this.value)">
+                    </td>
+                `;
+                
+                // UAS
+                const uas = gradeData.uas || '';
+                bodyHtml += `
+                    <td>
+                        <input type="number" class="grade-input" value="${uas}" min="0" max="100"
+                               onchange="updateGrade('${student}', 'uas', this.value)">
+                    </td>
+                `;
+                
+                // Nilai Akhir
+                const nilaiAkhir = gradeData.nilaiAkhir || '-';
+                const predikat = getPredikat(nilaiAkhir);
+                
+                bodyHtml += `
+                    <td class="rekap-cell">${nilaiAkhir}</td>
+                    <td><span class="badge ${predikat.badge}">${predikat.label}</span></td>
+                </tr>`;
+            });
+            
+            document.getElementById('gradesBody').innerHTML = bodyHtml;
+        }
+
+        function calculateAvgUH(student, uhCount) {
+            const gradeData = appData.grades[currentClass]?.[student] || {};
+            let total = 0;
+            let count = 0;
+            
+            for (let i = 1; i <= uhCount; i++) {
+                const val = parseFloat(gradeData[`uh${i}`]);
+                if (!isNaN(val)) {
+                    total += val;
+                    count++;
+                }
+            }
+            
+            return count > 0 ? Math.round(total / count) : null;
+        }
+
+        function updateGrade(student, field, value) {
+            if (!appData.grades[currentClass][student]) {
+                appData.grades[currentClass][student] = {};
+            }
+            appData.grades[currentClass][student][field] = parseFloat(value) || 0;
+            saveToStorage();
+        }
+
+        function addUlanganHarian() {
+            appData.ulanganHarianCount[currentClass]++;
+            saveToStorage();
+            renderGrades();
+        }
+
+        function calculateAllGrades() {
+            const students = appData.students[currentClass];
+            const uhCount = appData.ulanganHarianCount[currentClass] || 2;
+            
+            students.forEach(student => {
+                const gradeData = appData.grades[currentClass]?.[student] || {};
+                const avgUH = calculateAvgUH(student, uhCount);
+                const uts = parseFloat(gradeData.uts) || 0;
+                const uas = parseFloat(gradeData.uas) || 0;
+                
+                if (avgUH !== null && uts && uas) {
+                    // Rumus: (2 × Rata-rata UH + UTS + UAS) ÷ 4
+                    const nilaiAkhir = Math.round((2 * avgUH + uts + uas) / 4);
+                    
+                    if (!appData.grades[currentClass][student]) {
+                        appData.grades[currentClass][student] = {};
+                    }
+                    appData.grades[currentClass][student].nilaiAkhir = nilaiAkhir;
+                }
+            });
+            
+            saveToStorage();
+            renderGrades();
+            alert('Nilai akhir berhasil dihitung!');
+        }
+
+        function getPredikat(nilai) {
+            if (nilai === '-' || nilai === null || nilai === undefined) {
+                return { label: '-', badge: 'badge-info' };
+            }
+            if (nilai >= 90) return { label: 'A', badge: 'badge-success' };
+            if (nilai >= 80) return { label: 'B', badge: 'badge-success' };
+            if (nilai >= 70) return { label: 'C', badge: 'badge-warning' };
+            if (nilai >= 60) return { label: 'D', badge: 'badge-warning' };
+            return { label: 'E', badge: 'badge-danger' };
+        }
+
+        function saveGrades() {
+            saveToStorage();
+            alert('Data nilai berhasil disimpan!');
+        }
+
+        function printGrades() {
+            window.print();
+        }
+
+        // ==================== MODULES ====================
+        function renderModules() {
+            const container = document.getElementById('moduleList');
+            
+            if (appData.modules.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">Belum ada modul ajar. Klik tombol "+ Upload Modul Baru" untuk menambahkan.</p>';
+                return;
+            }
+            
+            container.innerHTML = appData.modules.map((module, idx) => `
+                <div class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon">📖</div>
+                        <div>
+                            <strong>Modul Ajar ${idx + 1}: ${module.title}</strong>
+                            <p style="font-size: 0.85rem; color: #666;">Kelas: ${module.class} | ${module.date}</p>
+                            ${module.description ? `<p style="font-size: 0.8rem; color: #888;">${module.description}</p>` : ''}
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn btn-danger" onclick="deleteModule(${idx})" style="padding: 5px 10px;">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteModule(idx) {
+            if (confirm('Yakin ingin menghapus modul ini?')) {
+                appData.modules.splice(idx, 1);
+                saveToStorage();
+                renderModules();
+                renderDashboard();
+            }
+        }
+
+        // ==================== PRESENTATIONS ====================
+        function renderPresentations() {
+            const container = document.getElementById('pptList');
+            
+            if (appData.presentations.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">Belum ada Power Point. Klik tombol "+ Upload Power Point Baru" untuk menambahkan.</p>';
+                return;
+            }
+            
+            container.innerHTML = appData.presentations.map((ppt, idx) => `
+                <div class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon" style="background: #e94560;">📽️</div>
+                        <div>
+                            <strong>Power Point ${idx + 1}: ${ppt.title}</strong>
+                            <p style="font-size: 0.85rem; color: #666;">Kelas: ${ppt.class} | ${ppt.date}</p>
+                            ${ppt.description ? `<p style="font-size: 0.8rem; color: #888;">${ppt.description}</p>` : ''}
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn btn-danger" onclick="deletePPT(${idx})" style="padding: 5px 10px;">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deletePPT(idx) {
+            if (confirm('Yakin ingin menghapus Power Point ini?')) {
+                appData.presentations.splice(idx, 1);
+                saveToStorage();
+                renderPresentations();
+                renderDashboard();
+            }
+        }
+
+        // ==================== ASSESSMENTS ====================
+        function renderAssessments() {
+            const container = document.getElementById('assessmentList');
+            const filtered = appData.assessments.filter(a => a.class === currentClass || a.class === 'Semua Kelas');
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">Belum ada soal ujian untuk kelas ini. Klik tombol "+ Upload Soal Ujian" untuk menambahkan.</p>';
+                return;
+            }
+            
+            container.innerHTML = filtered.map((item, idx) => `
+                <div class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon" style="background: #28a745;">📝</div>
+                        <div>
+                            <strong>${item.title}</strong>
+                            <p style="font-size: 0.85rem; color: #666;">Kelas: ${item.class} | ${item.date}</p>
+                            ${item.description ? `<p style="font-size: 0.8rem; color: #888;">${item.description}</p>` : ''}
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn btn-danger" onclick="deleteAssessment(${appData.assessments.indexOf(item)})" style="padding: 5px 10px;">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteAssessment(idx) {
+            if (confirm('Yakin ingin menghapus soal ujian ini?')) {
+                appData.assessments.splice(idx, 1);
+                saveToStorage();
+                renderAssessments();
+                renderDashboard();
+            }
+        }
+
+        // ==================== AGENDA ====================
+        function renderAgenda() {
+            const container = document.getElementById('agendaBody');
+            
+            if (appData.agenda.length === 0) {
+                container.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #666; padding: 40px;">Belum ada agenda. Tambahkan melalui form di atas.</td></tr>';
+                return;
+            }
+            
+            container.innerHTML = appData.agenda.map((item, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td>${formatDate(item.date)}</td>
+                    <td>${item.class}</td>
+                    <td>${item.activity}</td>
+                    <td>${item.material}</td>
+                    <td>${item.note}</td>
+                    <td><button class="btn btn-danger" onclick="deleteAgenda(${idx})" style="padding: 5px 10px;">🗑️</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function addAgenda() {
+            const date = document.getElementById('agendaDate').value;
+            const cls = document.getElementById('agendaClass').value;
+            const activity = document.getElementById('agendaActivity').value;
+            const material = document.getElementById('agendaMaterial').value;
+            const note = document.getElementById('agendaNote').value;
+            
+            if (!date || !cls || !activity || !material) {
+                alert('Harap isi semua field yang diperlukan!');
+                return;
+            }
+            
+            appData.agenda.push({
+                date,
+                class: cls,
+                activity,
+                material,
+                note: note || '-'
+            });
+            
+            // Clear form
+            document.getElementById('agendaActivity').value = '';
+            document.getElementById('agendaMaterial').value = '';
+            document.getElementById('agendaNote').value = '';
+            
+            saveToStorage();
+            renderAgenda();
+        }
+
+        function deleteAgenda(idx) {
+            if (confirm('Yakin ingin menghapus agenda ini?')) {
+                appData.agenda.splice(idx, 1);
+                saveToStorage();
+                renderAgenda();
+            }
+        }
+
+        function formatDate(dateStr) {
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const date = new Date(dateStr);
+            const dayName = days[date.getDay()];
+            return `${dayName}, ${date.toLocaleDateString('id-ID')}`;
+        }
+
+        // ==================== STUDENTS ====================
+        function openAddStudentModal() {
+            document.getElementById('newStudentClass').value = currentClass;
+            document.getElementById('addStudentModal').classList.add('active');
+        }
+
+        function addStudent() {
+            const name = document.getElementById('newStudentName').value.trim();
+            const cls = document.getElementById('newStudentClass').value;
+            
+            if (!name) {
+                alert('Masukkan nama siswa!');
+                return;
+            }
+            
+            if (appData.students[cls].includes(name)) {
+                alert('Siswa dengan nama ini sudah ada di kelas tersebut!');
+                return;
+            }
+            
+            appData.students[cls].push(name);
+            appData.students[cls].sort();
+            
+            document.getElementById('newStudentName').value = '';
+            closeModal('addStudentModal');
+            
+            saveToStorage();
+            renderAttendance();
+            renderGrades();
+            renderDashboard();
+        }
+
+        function deleteStudent(name) {
+            if (confirm(`Yakin ingin menghapus siswa "${name}"?`)) {
+                const idx = appData.students[currentClass].indexOf(name);
+                if (idx > -1) {
+                    appData.students[currentClass].splice(idx, 1);
+                    delete appData.attendance[currentClass][name];
+                    delete appData.grades[currentClass][name];
+                    saveToStorage();
+                    renderAttendance();
+                    renderGrades();
+                    renderDashboard();
+                }
+            }
+        }
+
+        // ==================== FILE UPLOAD ====================
+        function openUploadModal(type) {
+            currentUploadType = type;
+            document.getElementById('selectedFileName').textContent = '';
+            document.getElementById('uploadTitle').value = '';
+            document.getElementById('uploadDescription').value = '';
+            document.getElementById('uploadClass').value = 'Semua Kelas';
+            selectedFile = null;
+            
+            const titles = {
+                'module': 'Upload Modul Ajar',
+                'ppt': 'Upload Power Point',
+                'assessment': 'Upload Soal Ujian'
+            };
+            
+            document.getElementById('uploadModalTitle').textContent = titles[type] || 'Upload File';
+            document.getElementById('uploadClassGroup').style.display = type === 'assessment' ? 'block' : 'block';
+            document.getElementById('uploadModal').classList.add('active');
+        }
+
+        function handleFileSelect(input) {
+            if (input.files.length > 0) {
+                selectedFile = input.files[0];
+                document.getElementById('selectedFileName').textContent = `File terpilih: ${selectedFile.name}`;
+            }
+        }
+
+        function uploadFile() {
+            const title = document.getElementById('uploadTitle').value.trim();
+            const cls = document.getElementById('uploadClass').value;
+            const description = document.getElementById('uploadDescription').value.trim();
+            
+            if (!title) {
+                alert('Masukkan judul file!');
+                return;
+            }
+            
+            const fileData = {
+                title,
+                class: cls,
+                description,
+                date: new Date().toLocaleDateString('id-ID'),
+                fileName: selectedFile ? selectedFile.name : 'Tidak ada file'
+            };
+            
+            if (currentUploadType === 'module') {
+                appData.modules.push(fileData);
+                renderModules();
+            } else if (currentUploadType === 'ppt') {
+                appData.presentations.push(fileData);
+                renderPresentations();
+            } else if (currentUploadType === 'assessment') {
+                appData.assessments.push(fileData);
+                renderAssessments();
+            }
+            
+            saveToStorage();
+            closeModal('uploadModal');
+            renderDashboard();
+            alert('File berhasil diupload!');
+        }
+
+        // ==================== MODALS ====================
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // ==================== INITIALIZE APP ====================
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
